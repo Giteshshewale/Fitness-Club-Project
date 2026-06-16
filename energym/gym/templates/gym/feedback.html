@@ -1,0 +1,28 @@
+{% extends 'gym/base.html' %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+      <div class="form-card">
+        <h4 class="mb-4" style="color:#1a1a2e; font-weight:700;">
+          <i class="fas fa-comment-dots mr-2" style="color:#f5a623"></i>Share Your Feedback
+        </h4>
+        <form method="post">
+          {% csrf_token %}
+          <div class="form-group">
+            <label>Your Feedback</label>
+            {{ form.feedback }}
+            {% if form.feedback.errors %}
+              <small class="text-danger">{{ form.feedback.errors.0 }}</small>
+            {% endif %}
+          </div>
+          <button type="submit" class="btn btn-energym btn-block">
+            <i class="fas fa-paper-plane mr-2"></i>Submit Feedback
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

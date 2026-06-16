@@ -1,0 +1,31 @@
+{% extends 'gym/base.html' %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="form-card">
+        <h4 class="mb-4" style="color:#1a1a2e; font-weight:700;">
+          <i class="fas fa-map-marker-alt mr-2" style="color:#f5a623"></i>Add New Address
+        </h4>
+        <form method="post">
+          {% csrf_token %}
+          <div class="form-group">
+            <label>Full Address</label>
+            {{ form.address }}
+            {% if form.address.errors %}
+              <small class="text-danger">{{ form.address.errors.0 }}</small>
+            {% endif %}
+          </div>
+          <div class="text-center">
+            <button type="submit" class="btn btn-energym px-5">
+              <i class="fas fa-save mr-2"></i>Save Address
+            </button>
+            <a href="{% url 'address_list' %}" class="btn btn-outline-secondary ml-2">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

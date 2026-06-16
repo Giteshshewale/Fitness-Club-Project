@@ -1,0 +1,106 @@
+{% extends 'gym/base.html' %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="page-title">
+    <i class="fas fa-file-invoice-dollar mr-2"></i>Order Summary & Payment
+  </div>
+
+  <div class="row">
+    <!-- User Info -->
+    <div class="col-md-5 mb-4">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header" style="background:#1a1a2e; color:#f5a623; font-weight:700;">
+          <i class="fas fa-user mr-2"></i>Billing Details
+        </div>
+        <div class="card-body">
+          <table class="table table-sm mb-0">
+            <tr>
+              <th>Name</th>
+              <td>{{ request.user.get_full_name }}</td>
+            </tr>
+            <tr>
+              <th>Email</th>
+              <td>{{ request.user.email }}</td>
+            </tr>
+            <tr>
+              <th>Phone</th>
+              <td>{{ request.user.profile.phone|default:"—" }}</td>
+            </tr>
+            {% if address %}
+            <tr>
+              <th>Delivery Address</th>
+              <td>{{ address.address }}</td>
+            </tr>
+            {% endif %}
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Items -->
+    <div class="col-md-7 mb-4">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header" style="background:#1a1a2e; color:#f5a623; font-weight:700;">
+          <i class="fas fa-list mr-2"></i>Package(s) in Order
+        </div>
+        <div class="card-body p-0">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th>Package</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in items %}
+              <tr>
+                <td>{{ item.package.name }}</td>
+                <td>₹{{ item.package.discount_price }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.get_total }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+            <tfoot>
+              <tr style="background:#fff8ec;">
+                <td colspan="3" class="text-right font-weight-bold">Grand Total</td>
+                <td><strong style="color:#f5a623; font-size:1.1rem;">₹{{ total }}</strong></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Section -->
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card border-0 shadow-sm text-center p-4">
+        <h5 class="mb-3" style="color:#1a1a2e; font-weight:700;">
+          <i class="fas fa-qrcode mr-2" style="color:#f5a623"></i>Pay via UPI / GPay
+        </h5>
+        <!-- Placeholder QR / payment icon -->
+        <div class="mb-3 d-flex align-items-center justify-content-center rounded mx-auto"
+             style="width:180px; height:180px; background:#f0f0f0; border:2px dashed #ccc;">
+          <div>
+            <i class="fas fa-qrcode fa-5x text-muted"></i>
+            <p class="small text-muted mt-2 mb-0">Scan to Pay</p>
+          </div>
+        </div>
+        <p class="text-muted small mb-3">Scan the QR code or click the button below to complete payment.</p>
+        <form method="post">
+          {% csrf_token %}
+          <button type="submit" name="btnpay" class="btn btn-success btn-lg btn-block">
+            <i class="fas fa-check-circle mr-2"></i>Confirm Payment – ₹{{ total }}
+          </button>
+        </form>
+        <a href="{% url 'view_cart' %}" class="btn btn-link mt-2 text-muted small">← Back to Cart</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

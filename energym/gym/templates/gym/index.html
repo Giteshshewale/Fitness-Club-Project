@@ -1,0 +1,113 @@
+{% extends 'gym/base.html' %}
+
+{% block content %}
+<!-- ══ HERO SLIDER  ←  index.php ════════════════════════════════════ -->
+<section class="slider_section">
+  <div class="container">
+    <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+      <ol class="carousel-indicators">
+        <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+        <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+        <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+      </ol>
+      <div class="carousel-inner">
+        {% for slide in slides %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+          <div class="row align-items-center" style="min-height:340px;">
+            <div class="col-lg-6 offset-lg-6">
+              <div class="detail-box">
+                <h2>{{ slide.subtitle }}</h2>
+                <h1>{{ slide.title }}</h1>
+                <p>{{ slide.body }}</p>
+                <div class="mt-4">
+                  <a href="{% url 'welcome' %}" class="btn-1">Get Started</a>
+                  <a href="{% url 'register' %}" class="btn-2">Join Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% empty %}
+        <!-- Default slides when no DB content -->
+        <div class="carousel-item active">
+          <div class="row align-items-center" style="min-height:340px;">
+            <div class="col-lg-6 offset-lg-3 text-center">
+              <h2>Get Your Body</h2>
+              <h1>Fitness Here</h1>
+              <p class="text-light">Transform your lifestyle with our expert-curated fitness packages.
+                 Personalised plans, professional trainers, and a community that keeps you going.</p>
+              <div class="mt-4">
+                <a href="{% url 'welcome' %}" class="btn-1">Browse Plans</a>
+                <a href="{% url 'register' %}" class="btn-2">Join Free</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="row align-items-center" style="min-height:340px;">
+            <div class="col-lg-6 offset-lg-3 text-center">
+              <h2>Track Your</h2>
+              <h1>BMI & Diet</h1>
+              <p class="text-light">Use our smart BMI calculator and get personalised diet
+                 recommendations based on your fitness goals.</p>
+              <div class="mt-4">
+                <a href="{% url 'bmi' %}" class="btn-1">Check BMI</a>
+                <a href="{% url 'register' %}" class="btn-2">Get Started</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="row align-items-center" style="min-height:340px;">
+            <div class="col-lg-6 offset-lg-3 text-center">
+              <h2>Flexible</h2>
+              <h1>Membership Plans</h1>
+              <p class="text-light">Choose from beginner to pro packages.
+                 Pay securely and start your fitness journey today.</p>
+              <div class="mt-4">
+                <a href="{% url 'welcome' %}" class="btn-1">View Plans</a>
+                <a href="{% url 'login' %}" class="btn-2">Login</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </a>
+      <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES STRIP ════════════════════════════════════════════════ -->
+<section class="py-5" style="background:#1a1a2e; color:#fff;">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-md-3 mb-3">
+        <i class="fas fa-dumbbell fa-2x mb-2" style="color:#f5a623"></i>
+        <h5>Premium Equipment</h5>
+        <p class="small text-muted">State-of-the-art machines</p>
+      </div>
+      <div class="col-md-3 mb-3">
+        <i class="fas fa-user-tie fa-2x mb-2" style="color:#f5a623"></i>
+        <h5>Expert Trainers</h5>
+        <p class="small text-muted">Certified professionals</p>
+      </div>
+      <div class="col-md-3 mb-3">
+        <i class="fas fa-heartbeat fa-2x mb-2" style="color:#f5a623"></i>
+        <h5>Health Tracking</h5>
+        <p class="small text-muted">BMI & diet guidance</p>
+      </div>
+      <div class="col-md-3 mb-3">
+        <i class="fas fa-tags fa-2x mb-2" style="color:#f5a623"></i>
+        <h5>Flexible Plans</h5>
+        <p class="small text-muted">Packages for every budget</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

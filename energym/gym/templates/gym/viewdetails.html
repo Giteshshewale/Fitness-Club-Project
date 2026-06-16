@@ -1,0 +1,73 @@
+{% extends 'gym/base.html' %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="form-card">
+
+        <!-- Package Image -->
+        <div class="text-center mb-4">
+          {% if package.image %}
+            <img src="{{ package.image.url }}" alt="{{ package.name }}"
+                 class="img-fluid rounded" style="max-height:280px; object-fit:cover;">
+          {% else %}
+            <div class="d-flex align-items-center justify-content-center rounded"
+                 style="height:200px; background:#eee;">
+              <i class="fas fa-dumbbell fa-4x text-muted"></i>
+            </div>
+          {% endif %}
+        </div>
+
+        <table class="table table-bordered">
+          <tr>
+            <th style="width:40%; background:#f8f9fa;">Package Name</th>
+            <td><strong>{{ package.name }}</strong></td>
+          </tr>
+          <tr>
+            <th style="background:#f8f9fa;">Original Price</th>
+            <td><del class="text-muted">₹{{ package.price }}</del></td>
+          </tr>
+          <tr>
+            <th style="background:#f8f9fa;">Discounted Price</th>
+            <td><strong style="color:#f5a623; font-size:1.2rem;">₹{{ package.discount_price }}</strong></td>
+          </tr>
+          <tr>
+            <th style="background:#f8f9fa;">Duration</th>
+            <td>{{ package.months }} month(s)</td>
+          </tr>
+          <tr>
+            <th style="background:#f8f9fa;">Category</th>
+            <td>{{ package.category.name|default:"General" }}</td>
+          </tr>
+          <tr>
+            <th style="background:#f8f9fa;">Description</th>
+            <td>{{ package.description|linebreaksbr }}</td>
+          </tr>
+          {% if package.video %}
+          <tr>
+            <th style="background:#f8f9fa;">Video</th>
+            <td>
+              <a href="{{ package.video }}" target="_blank" class="btn btn-sm btn-outline-danger">
+                <i class="fab fa-youtube mr-1"></i>Watch Video
+              </a>
+            </td>
+          </tr>
+          {% endif %}
+        </table>
+
+        <form method="post" class="text-center mt-3">
+          {% csrf_token %}
+          <button type="submit" name="btnaddcart" class="btn btn-energym btn-lg px-5">
+            <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+          </button>
+          <a href="{% url 'welcome' %}" class="btn btn-outline-secondary btn-lg px-4 ml-3">
+            <i class="fas fa-arrow-left mr-1"></i>Back
+          </a>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

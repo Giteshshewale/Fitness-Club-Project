@@ -1,0 +1,91 @@
+{% extends 'gym/base.html' %}
+
+{% block content %}
+<div class="container py-4">
+
+  <!-- Search / Filter Bar -->
+  <div class="card mb-4 border-0 shadow-sm">
+    <div class="card-body">
+      <form method="get" class="form-row align-items-end">
+        <div class="col-md-4 mb-2">
+          <label class="small font-weight-bold">Filter by Category</label>
+          <select name="category" class="form-control">
+            <option value="">-- All Categories --</option>
+            {% for cat in categories %}
+              <option value="{{ cat.id }}" {% if cat_id == cat.id|stringformat:"s" %}selected{% endif %}>
+                {{ cat.name }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-5 mb-2">
+          <label class="small font-weight-bold">Search by Name</label>
+          <input type="text" name="search" class="form-control"
+                 placeholder="Search packages..." value="{{ search }}">
+        </div>
+        <div class="col-md-3 mb-2 d-flex" style="gap:8px;">
+          <button type="submit" class="btn btn-energym flex-grow-1">
+            <i class="fas fa-search mr-1"></i> Search
+          </button>
+          <a href="{% url 'welcome' %}" class="btn btn-outline-secondary flex-grow-1">Reset</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="page-title">
+    <i class="fas fa-box-open mr-2"></i>
+    {% if search %}
+      Results for "{{ search }}"
+    {% elif cat_id %}
+      Category Packages
+    {% else %}
+      All Fitness Packages
+    {% endif %}
+    <span class="badge badge-warning ml-2">{{ packages|length }}</span>
+  </div>
+
+  <div class="row">
+    {% for pkg in packages %}
+    <div class="col-md-4 mb-4">
+      <div class="card package-card h-100">
+        {% if pkg.image %}
+          <img src="{{ pkg.image.url }}" class="card-img-top" alt="{{ pkg.name }}">
+        {% else %}
+          <div class="card-img-top d-flex align-items-center justify-content-center"
+               style="height:200px; background:#eee;">
+            <i class="fas fa-dumbbell fa-3x text-muted"></i>
+          </div>
+        {% endif %}
+        <div class="card-header">{{ pkg.name }}</div>
+        <div class="card-body">
+          <p class="mb-1 text-muted small">
+            <i class="fas fa-tag mr-1"></i>
+            <del>₹{{ pkg.price }}</del>
+          </p>
+          <p class="mb-1">
+            <i class="fas fa-rupee-sign mr-1" style="color:#f5a623"></i>
+            <strong style="font-size:1.2rem; color:#f5a623;">₹{{ pkg.discount_price }}</strong>
+          </p>
+          <p class="mb-2 small text-muted">
+            <i class="fas fa-calendar-alt mr-1"></i>{{ pkg.months }} month(s)
+          </p>
+          <p class="small text-muted">{{ pkg.description|truncatewords:15 }}</p>
+        </div>
+        <div class="card-footer bg-white border-0 pb-3">
+          <a href="{% url 'view_details' pkg.pk %}" class="btn btn-view btn-block">
+            <i class="fas fa-eye mr-1"></i>View Details
+          </a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+      <div class="col-12 text-center py-5">
+        <i class="fas fa-search fa-3x text-muted mb-3"></i>
+        <p class="text-muted">No packages found. Try a different search or category.</p>
+        <a href="{% url 'welcome' %}" class="btn btn-energym">View All</a>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

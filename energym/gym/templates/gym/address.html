@@ -1,0 +1,42 @@
+{% extends 'gym/base.html' %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="page-title">
+    <i class="fas fa-map-marker-alt mr-2"></i>Select Delivery Address
+  </div>
+
+  <div class="mb-3 text-right">
+    <a href="{% url 'add_address' %}" class="btn btn-energym">
+      <i class="fas fa-plus mr-1"></i>Add New Address
+    </a>
+  </div>
+
+  {% if addresses %}
+    <div class="row">
+      {% for addr in addresses %}
+      <div class="col-md-6 mb-3">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <p class="mb-2">
+              <i class="fas fa-home mr-2 text-muted"></i>
+              {{ addr.address }}
+            </p>
+            <a href="{% url 'bill_with_address' addr.pk %}"
+               class="btn btn-energym btn-sm">
+              <i class="fas fa-check mr-1"></i>Select This Address
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="text-center py-5">
+      <i class="fas fa-map-marker-alt fa-3x text-muted mb-3"></i>
+      <p class="text-muted">No addresses saved. Please add one.</p>
+      <a href="{% url 'add_address' %}" class="btn btn-energym">Add Address</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
